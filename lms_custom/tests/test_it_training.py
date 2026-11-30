@@ -90,7 +90,9 @@ class TestSoleosITTrainingFlow(FrappeTestCase):
 		self.assertEqual(str(upd["due_date"]), str(new_due))
 
 		# Verify existing open/completed assignments & portal route
-		resp = get_response("it-training")
+		redir = get_response("it-training")
+		self.assertIn(redir.status_code, (301, 302))
+		resp = get_response("lms_custom/it-training")
 		self.assertEqual(resp.status_code, 200)
 
 		# Admin removes a test course cleanly

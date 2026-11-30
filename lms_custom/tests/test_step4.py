@@ -155,6 +155,10 @@ class TestSoleosLMSStep4(FrappeTestCase):
 		self.assertEqual(res["status"], "Overridden")
 
 	def test_02_onboarding_plan_and_manager_signoff(self):
+		for old_plan in frappe.get_all("Soleos Onboarding Plan", filters={"employee": self.emp}, pluck="name"):
+			for old_m in frappe.get_all("Soleos Onboarding Milestone", filters={"plan": old_plan}, pluck="name"):
+				frappe.delete_doc("Soleos Onboarding Milestone", old_m, ignore_permissions=True, force=1)
+			frappe.delete_doc("Soleos Onboarding Plan", old_plan, ignore_permissions=True, force=1)
 		plan_name = generate_onboarding_plan(self.emp, add_days(today(), -40))
 		milestones = frappe.get_all(
 			"Soleos Onboarding Milestone",

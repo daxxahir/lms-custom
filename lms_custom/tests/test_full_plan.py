@@ -119,8 +119,11 @@ class TestSoleosLMSFullPlan(FrappeTestCase):
 
 		frappe.set_user("Administrator")
 		for route in ("lms-dashboard", "my-learning", "coaching-hub", "engagement-hub", "solar-calculator", "collateral-library", "content-authoring", "ai-authoring"):
-			resp = get_response(route)
+			resp = get_response(f"lms_custom/{route}")
 			self.assertEqual(resp.status_code, 200)
+			legacy_redir = get_response(route)
+			self.assertIn(legacy_redir.status_code, (301, 302))
+			self.assertEqual(legacy_redir.headers.get("Location"), f"/lms_custom/{route}")
 		redir = get_response("lms/dashboard")
 		self.assertIn(redir.status_code, (301, 302))
 		self.assertEqual(redir.headers.get("Location"), "/lms_custom/lms-dashboard")
