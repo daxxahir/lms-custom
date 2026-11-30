@@ -36,7 +36,7 @@ def _setup_it_trainer_role_and_no_certs():
 	# Allow IT/Admin course creation without mandatory instructors via Property Setter in lms_custom
 	from frappe.custom.doctype.property_setter.property_setter import make_property_setter
 
-	ps_name = make_property_setter(
+	ps_doc = make_property_setter(
 		"LMS Course",
 		"instructors",
 		"reqd",
@@ -44,8 +44,8 @@ def _setup_it_trainer_role_and_no_certs():
 		"Check",
 		validate_fields_for_doctype=False,
 	)
-	if ps_name:
-		frappe.db.set_value("Property Setter", ps_name, "module", "LMS Custom", update_modified=False)
+	if ps_doc:
+		frappe.db.set_value("Property Setter", getattr(ps_doc, "name", ps_doc), "module", "LMS Custom", update_modified=False)
 
 
 def _upsert_custom_field(dt: str, fieldname: str, label: str, fieldtype: str, **kwargs):
